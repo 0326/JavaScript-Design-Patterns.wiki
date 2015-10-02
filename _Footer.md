@@ -1,1 +1,1 @@
-(Powered By 0326)[//0326.github.io]
+[Powered By 0326](//0326.github.io)
