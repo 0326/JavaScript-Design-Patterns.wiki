@@ -39,19 +39,19 @@ function Subscriber(name) {
 
 // 订阅者订阅方法
 Subscriber.prototype.subscribe = function(publisher) {
-    var subscriber = publisher.subscriber;
+    var subscribers = publisher.subscribers;
     // 如果订阅者之前没有订阅过，才将其加入到发布者的订阅者列表
-    if(subscriber.indexOf(this) === -1）{
-        subscriber.push(this);
+    if(subscribers.indexOf(this) === -1){
+        subscribers.push(this);
     }
     return this;
 }
 
 // 订阅者取消订阅方法
 Subscriber.prototype.unsubscribe = function(publisher) {
-    var subscriber = publisher.subscriber;
-    if(subscriber.indexOf(this) >= 0){
-        subscriber.push(this);
+    var subscribers = publisher.subscribers;
+    if(subscribers.indexOf(this) >= 0){
+        subscribers.pop(this);
     }
     return this;
 }
@@ -70,6 +70,8 @@ reader1.subscribe(bloger);
 // 博主写了一篇文章
 bloger.deliver('<<JavaScript 设计模式>>');
 // reader2,3也专注了博主
+reader2.subscribe(bloger);
+reader3.subscribe(bloger);
 // 博主又写了一篇文章
 bloger.deliver('<<JavaScript 语言精粹>>');
 // reader1 取消关注了
@@ -77,4 +79,3 @@ reader1.unsubscribe(bloger);
 // 博主又写了一篇文章
 bloger.deliver('<<JavaScript 权威指南>>');
 ```
-
