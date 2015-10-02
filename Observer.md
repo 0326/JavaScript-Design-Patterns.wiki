@@ -15,8 +15,66 @@
 
 ### 实现
 ```javascript
-var x = 1;
+// 发布者构造函数
+function Publisher() {
+    this.subscribers = [];
+}
+
+// 发布者投放功能
+Publisher.prototype.deliver = function(data) {
+    this.subscribers.forEach(function(subscriber, index, subscribers) {
+        subscriber.callback(data);
+    });
+    return this;  // 返回this，方便链式调用
+}
+
+// 订阅者构造函数
+function Subscriber(name) {
+    this.name = name; //也可以是其他属性
+    // 获取到订阅者数据的回调函数
+    this.callback = function(data) {
+        console.log(this.name + '收到了' + data);
+    }
+}
+
+// 订阅者订阅方法
+Subscriber.prototype.subscribe = function(publisher) {
+    var subscriber = publisher.subscriber;
+    // 如果订阅者之前没有订阅过，才将其加入到发布者的订阅者列表
+    if(subscriber.indexOf(this) === -1）{
+        subscriber.push(this);
+    }
+    return this;
+}
+
+// 订阅者取消订阅方法
+Subscriber.prototype.unsubscribe = function(publisher) {
+    var subscriber = publisher.subscriber;
+    if(subscriber.indexOf(this) >= 0){
+        subscriber.push(this);
+    }
+    return this;
+}
+
 ```
 
+### 使用
+```javascript
+var bloger = new Publisher;
+var reader1 = new Subscriber('Alice');
+var reader2 = new Subscriber('Bob');
+var reader3 = new Subscriber('Crystal');
 
+// reader1 关注了博主
+reader1.subscribe(bloger);
+// 博主写了一篇文章
+bloger.deliver('<<JavaScript 设计模式>>');
+// reader2,3也专注了博主
+// 博主又写了一篇文章
+bloger.deliver('<<JavaScript 语言精粹>>');
+// reader1 取消关注了
+reader1.unsubscribe(bloger);
+// 博主又写了一篇文章
+bloger.deliver('<<JavaScript 权威指南>>');
+```
 
