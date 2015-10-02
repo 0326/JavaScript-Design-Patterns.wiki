@@ -30,7 +30,7 @@ Publisher.prototype.deliver = function(data) {
 
 // 订阅者构造函数
 function Subscriber(name) {
-    this.name = name; //也可以是其他属性
+    this.name = name; 
     // 获取到订阅者数据的回调函数
     this.callback = function(data) {
         console.log(this.name + '收到了' + data);
@@ -68,15 +68,18 @@ var reader3 = new Subscriber('Crystal');
 
 // reader1 关注了博主
 reader1.subscribe(bloger);
-// 博主写了一篇文章
+// 博主写了一篇文章,并推送给reader1
 bloger.deliver('<<JavaScript 设计模式>>');
+
 // reader2,3也专注了博主
 reader2.subscribe(bloger);
 reader3.subscribe(bloger);
-// 博主又写了一篇文章
+// 博主又写了一篇文章，推送给reader1,2,3
 bloger.deliver('<<JavaScript 语言精粹>>');
+
 // reader1 取消关注了
 reader1.unsubscribe(bloger);
-// 博主又写了一篇文章
+// 博主又写了一篇文章,此时只能推送给reader2,3
 bloger.deliver('<<JavaScript 权威指南>>');
 ```
+以上只实现了Publisher主动推送，未实现Subscriber主动获取。
