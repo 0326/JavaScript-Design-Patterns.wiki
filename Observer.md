@@ -50,8 +50,9 @@ Subscriber.prototype.subscribe = function(publisher) {
 // 订阅者取消订阅方法
 Subscriber.prototype.unsubscribe = function(publisher) {
     var subscribers = publisher.subscribers;
-    if(subscribers.indexOf(this) >= 0){
-        subscribers.pop(this);
+    var index = subscribers.indexOf(this);
+    if(index >= 0){
+        subscribers.splice(index,1);
     }
     return this;
 }
